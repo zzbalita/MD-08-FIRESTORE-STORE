@@ -68,3 +68,60 @@
   color: var(--brand);
   font-weight: 800;
 }
+
+.checkout__address-group {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.checkout__address-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.checkout__address-head label {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.checkout__form button.checkout__loc-btn {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1.5px solid #bfdbfe;
+  padding: 0.45rem 0.85rem;
+  min-height: auto;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.checkout__form button.checkout__loc-btn:hover:not(:disabled) {
+  background: #dbeafe;
+}
+
+.checkout__form button.checkout__loc-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.checkout__maps-link {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.checkout__maps-link:hover {
+  text-decoration: underline;
+}
+
+.checkout__loc-note {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #b45309;
+  font-weight: 600;
+}
