@@ -1,0 +1,37 @@
+.orders {
+  padding: 2rem 0 3rem;
+}
+
+.orders h1 {
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 4vw, 2.3rem);
+  color: var(--ink);
+}
+
+.orders ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.orders a {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.05rem 1.15rem;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.05rem;
+  box-shadow: var(--shadow);
+}
+
+.orders a:hover {
+  border-color: var(--brand);
+}

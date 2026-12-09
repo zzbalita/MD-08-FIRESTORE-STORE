@@ -1,0 +1,67 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@500;600;700;800&display=swap");
+
+:root {
+  --bg: #f4f8f6;
+  --bg-soft: #ffffff;
+  --ink: #1c2a24;
+  --ink-soft: #3d5248;
+  --muted: #5a7266;
+  --line: #c5d5cc;
+  --brand: #d62828;
+  --brand-hover: #b71c1c;
+  --brand-soft: #ffe8e6;
+  --ok: #1b7a45;
+  --warn: #b45309;
+  --radius: 14px;
+  --shadow: 0 8px 28px rgba(28, 42, 36, 0.08);
+  --font: "Nunito", system-ui, sans-serif;
+  --display: "Fraunces", Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 18px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
