@@ -37,3 +37,6 @@ ios/App/build/
 ios/DerivedData/
 *.apk
 *.aab
+
+# Local-only project notes (not tracked in git)
+STATE.md
