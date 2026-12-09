@@ -6,6 +6,13 @@ import { useAuth } from "../../../app/providers/AuthProvider";
 import { formatVnd } from "../../../shared/lib/format";
 import "./OrdersPage.css";
 
+const STATUS_LABELS: Record<string, string> = {
+  pending: "Chờ xác nhận",
+  confirmed: "Đã xác nhận",
+  delivered: "Đã giao hàng",
+  cancelled: "Đã hủy",
+};
+
 export function OrdersPage() {
   const { isAuthenticated } = useAuth();
   const [orders, setOrders] = useState<Order[]>([]);
@@ -18,7 +25,7 @@ export function OrdersPage() {
   if (!isAuthenticated) {
     return (
       <div className="orders">
-        <p>
+        <p className="orders__empty">
           <Link to="/login">Đăng nhập</Link> để xem đơn hàng.
         </p>
       </div>
@@ -28,14 +35,18 @@ export function OrdersPage() {
   return (
     <div className="orders">
       <h1>Đơn hàng của tôi</h1>
-      {orders.length === 0 && <p>Chưa có đơn.</p>}
-      <ul>
+      {orders.length === 0 && <p className="orders__empty">Bạn chưa có đơn hàng nào.</p>}
+      <ul className="orders__list">
         {orders.map((o) => (
           <li key={o.id}>
-            <Link to={`/orders/${o.id}`}>
-              <strong>#{o.id.slice(0, 8)}</strong>
-              <span>{o.status}</span>
-              <span>{formatVnd(o.total_amount)}</span>
+            <Link to={`/orders/${o.id}`} className="orders__card">
+              <div className="orders__id">
+                <strong>#{o.id.slice(-6).toUpperCase()}</strong>
+              </div>
+              <span className={`orders__status orders__status--${o.status}`}>
+                {STATUS_LABELS[o.status] || o.status}
+              </span>
+              <span className="orders__total">{formatVnd(o.total_amount)}</span>
             </Link>
           </li>
         ))}
