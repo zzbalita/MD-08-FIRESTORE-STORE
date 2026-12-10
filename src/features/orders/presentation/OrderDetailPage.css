@@ -1,0 +1,239 @@
+.order-detail {
+  padding: 1.5rem 0 3rem;
+  max-width: 720px;
+  display: grid;
+  gap: 1rem;
+}
+
+.order-detail__back {
+  color: var(--brand);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.order-detail__back:hover {
+  text-decoration: underline;
+}
+
+.order-detail__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.order-detail__head h1 {
+  font-family: var(--display);
+  margin: 0;
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  color: var(--ink);
+}
+
+.order-detail__date {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.order-detail__card {
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 1.15rem 1.25rem;
+}
+
+.order-detail__card h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.order-detail__card p {
+  margin: 0.25rem 0;
+}
+
+.order-detail__addr {
+  color: #4b5563;
+  font-size: 0.95rem;
+  word-break: break-word;
+}
+
+.order-detail__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.order-detail__item {
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.order-detail__item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.order-detail__item-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.order-detail__thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.order-detail__item-info {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.order-detail__item-meta {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.order-detail__item-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.order-detail__review-btn {
+  border: 1.5px solid #f59e0b;
+  background: #fffbeb;
+  color: #b45309;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.order-detail__review-btn:hover {
+  background: #fef3c7;
+}
+
+.order-detail__reviewed-badge {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #15803d;
+  background: #dcfce7;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+.order-detail__review-box {
+  margin-top: 0.85rem;
+  padding: 0.9rem;
+  background: #f9fafb;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.order-detail__stars {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.order-detail__star {
+  background: none;
+  border: none;
+  font-size: 1.65rem;
+  line-height: 1;
+  color: #d1d5db;
+  cursor: pointer;
+  padding: 0 0.1rem;
+}
+
+.order-detail__star.is-on {
+  color: #f59e0b;
+}
+
+.order-detail__star-label {
+  margin-left: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #4b5563;
+}
+
+.order-detail__review-box textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+}
+
+.order-detail__submit-btn {
+  justify-self: start;
+  border: none;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.order-detail__submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.order-detail__review-ok {
+  margin: 0.5rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #15803d;
+}
+
+.order-detail__review-err {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #dc2626;
+}
+
+.order-detail__totals {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.order-detail__totals > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.98rem;
+}
+
+.order-detail__grand {
+  padding-top: 0.6rem;
+  border-top: 1.5px solid var(--line);
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.order-detail__empty {
+  color: #6b7280;
+}

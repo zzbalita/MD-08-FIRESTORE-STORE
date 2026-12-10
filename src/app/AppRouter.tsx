@@ -5,6 +5,7 @@ import { ProductDetailPage } from "../features/catalog/presentation/ProductDetai
 import { CartPage } from "../features/cart/presentation/CartPage";
 import { CheckoutPage } from "../features/orders/presentation/CheckoutPage";
 import { OrdersPage } from "../features/orders/presentation/OrdersPage";
+import { OrderDetailPage } from "../features/orders/presentation/OrderDetailPage";
 import {
   LoginPage,
   RegisterPage,
@@ -22,7 +23,7 @@ export function AppRouter() {
         <Route path="/cart" element={<CartPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="/orders" element={<OrdersPage />} />
-        <Route path="/orders/:id" element={<OrdersPage />} />
+        <Route path="/orders/:id" element={<OrderDetailPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/scan" element={<ScanQrPage />} />
