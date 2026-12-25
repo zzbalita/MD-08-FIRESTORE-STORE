@@ -1,6 +1,7 @@
 import { Link, NavLink } from "react-router-dom";
 import { APP_CONFIG } from "../../core/config/appConfig";
 import { useAuth } from "../../app/providers/AuthProvider";
+import OrderAlerts from "./OrderAlerts";
 import "./StoreShell.css";
 
 export function StoreShell({ children }: { children: React.ReactNode }) {
@@ -8,6 +9,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="shell">
+      {user && <OrderAlerts key={user.id} userId={user.id} />}
       <header className="shell__header">
         <Link to="/" className="shell__brand">
           {APP_CONFIG.storeName}

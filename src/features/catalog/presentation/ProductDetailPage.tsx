@@ -31,6 +31,8 @@ export function ProductDetailPage() {
     return v?.quantity ?? product.quantity;
   }, [product, pkg]);
 
+  const packPrice = product?.variations.find(v => v.package === pkg)?.price;
+
   async function onAdd(e: FormEvent) {
     e.preventDefault();
     if (!product) return;
@@ -51,7 +53,7 @@ export function ProductDetailPage() {
         image: product.image,
         package: pkg,
         quantity: qty,
-        price: product.price,
+        price: packPrice ?? product.price,
       });
       setMessage("Đã thêm vào giỏ.");
     } catch {
@@ -118,6 +120,9 @@ export function ProductDetailPage() {
                 onChange={(e) => setQty(Number(e.target.value))}
               />
             </label>
+            {packPrice != null && <p aria-live="polite">
+              {qty} × {pkg} · <strong>{formatVnd(packPrice * qty)}</strong>
+            </p>}
             <button type="submit" disabled={busy || stock <= 0}>
               {stock <= 0 ? "Hết hàng" : busy ? "Đang thêm…" : "Thêm vào giỏ"}
             </button>

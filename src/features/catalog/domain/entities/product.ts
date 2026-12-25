@@ -1,6 +1,7 @@
 export type ProductVariation = {
   id?: string;
   package: string;
+  price?: number;
   quantity: number;
 };
 

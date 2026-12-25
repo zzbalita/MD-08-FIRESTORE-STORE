@@ -36,11 +36,14 @@ export function OrderDetailPage() {
     if (!isAuthenticated || !id) return;
     setLoading(true);
     setError(null);
-    ordersRepository
+    const refresh = () => ordersRepository
       .getOrder(id)
       .then(setOrder)
       .catch(() => setError("Không tìm thấy đơn hàng."))
       .finally(() => setLoading(false));
+    refresh();
+    window.addEventListener("order-alert-update", refresh);
+    return () => window.removeEventListener("order-alert-update", refresh);
   }, [isAuthenticated, id]);
 
   function getDraft(key: string): ReviewDraft {

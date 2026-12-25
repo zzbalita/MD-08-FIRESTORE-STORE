@@ -19,7 +19,10 @@ export function OrdersPage() {
 
   useEffect(() => {
     if (!isAuthenticated) return;
-    ordersRepository.listMyOrders().then(setOrders);
+    const refresh = () => ordersRepository.listMyOrders().then(setOrders);
+    refresh();
+    window.addEventListener("order-alert-update", refresh);
+    return () => window.removeEventListener("order-alert-update", refresh);
   }, [isAuthenticated]);
 
   if (!isAuthenticated) {
