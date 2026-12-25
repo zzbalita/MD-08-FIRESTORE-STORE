@@ -100,3 +100,18 @@
     text-align: left;
   }
 }
+
+.orders__guest-note {
+  margin-block: 1rem;
+  border-left: 3px solid #b9741b;
+  padding: 0.85rem 1rem;
+  background: #fff7e7;
+  color: #644116;
+  line-height: 1.6;
+}
+
+.orders__guest-note a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}

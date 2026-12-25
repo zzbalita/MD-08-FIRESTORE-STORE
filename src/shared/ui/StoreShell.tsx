@@ -1,6 +1,7 @@
 import { Link, NavLink } from "react-router-dom";
 import { APP_CONFIG } from "../../core/config/appConfig";
 import { useAuth } from "../../app/providers/AuthProvider";
+import NotificationBell from "./NotificationBell";
 import OrderAlerts from "./OrderAlerts";
 import "./StoreShell.css";
 
@@ -14,6 +15,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
         <Link to="/" className="shell__brand">
           {APP_CONFIG.storeName}
         </Link>
+        <NotificationBell key={(user?.id || "visitor") + String(user?.password_set)} />
         <nav className="shell__nav">
           <NavLink to="/">Cửa hàng</NavLink>
           <NavLink to="/cart">Giỏ hàng</NavLink>

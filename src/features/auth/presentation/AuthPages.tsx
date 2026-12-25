@@ -254,7 +254,7 @@ export function SetPasswordPage() {
       <h1>Đặt mật khẩu</h1>
       <p className="auth__lead">
         {fromQr || needsPassword
-          ? "Tài khoản dùng chung số điện thoại. Đặt mật khẩu để ai cũng không vào được đơn của bạn."
+          ? "Đặt mật khẩu để bảo vệ tài khoản và xem lịch sử thông báo. Nếu bỏ qua, bạn có thể phải liên hệ cửa hàng để đặt mật khẩu sau."
           : "Cập nhật mật khẩu bảo vệ tài khoản."}
       </p>
       <form onSubmit={onSubmit}>

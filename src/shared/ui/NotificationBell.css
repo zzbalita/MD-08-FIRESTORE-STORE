@@ -1,0 +1,32 @@
+.notice-bell {
+  position: relative; margin-left: auto;
+  display: inline-grid; place-items: center; width: 42px; height: 42px;
+  border: 1px solid #d6dedb; border-radius: 50%; background: white; color: #243e37; cursor: pointer;
+}
+.notice-bell:hover { background: #edf6f0; }
+.notice-bell span {
+  position: absolute; right: -5px; top: -4px; background: #bb3427; color: white;
+  font: 700 11px/18px system-ui; border-radius: 14px; min-width: 18px; padding: 0 4px;
+}
+dialog.notice-dialog {
+  position: fixed; inset: 0; margin: auto; border: none; padding: 0; width: min(440px, 94vw);
+  max-height: 90dvh; border-radius: 16px; color: #203e37; background: white;
+  font: 14px/1.5 system-ui, sans-serif; box-shadow: 0 15px 64px #122c2430;
+}
+.notice-dialog::backdrop { background: #11272166; }
+.notice-dialog button { color: #11614d; background: transparent; font: inherit; border: none; padding: 6px 0; cursor: pointer; }
+.notice-dialog button:disabled { opacity: .55; cursor: default; }
+.notice-heading, .notice-meta, .notice-pages { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.notice-heading { padding: 16px 20px; border-bottom: 1px solid #dee7e3; font-size: 18px; }
+.notice-heading small { display: block; color: #546c66; font-size: 13px; }
+.notice-heading button { font-size: 25px; width: 40px; }
+.notice-list { max-height: 65dvh; overflow-y: auto; overscroll-behavior: contain; }
+.notice-list article { padding: 9px 20px; border-bottom: 1px solid #dee7e3; }
+.notice-list .notice-unread { background: #eff9f4; box-shadow: inset 4px 0 #16805f; }
+.notice-unread strong::before { content: ""; display: inline-block; background: #16805f; border-radius: 50%; width: 8px; height: 8px; margin-right: 7px; }
+.notice-list button.notice-detail { text-align: left; display: grid; gap: 4px; width: 100%; color: inherit; }
+.notice-detail:hover strong { text-decoration: underline; }
+.notice-meta { font-size: 12px; color: #596f69; flex-wrap: wrap; }
+.notice-meta button { font-weight: 600; min-height: 34px; }
+.notice-pages, .notice-list p, .notice-lock { padding: 16px 20px; }
+.notice-lock a { display: inline-block; background: #146548; color: white; padding: 10px 16px; border-radius: 8px; text-decoration: none; }

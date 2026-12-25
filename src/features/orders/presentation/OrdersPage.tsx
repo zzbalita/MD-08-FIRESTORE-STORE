@@ -14,7 +14,7 @@ const STATUS_LABELS: Record<string, string> = {
 };
 
 export function OrdersPage() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user, needsPassword } = useAuth();
   const [orders, setOrders] = useState<Order[]>([]);
 
   useEffect(() => {
@@ -38,6 +38,16 @@ export function OrdersPage() {
   return (
     <div className="orders">
       <h1>Đơn hàng của tôi</h1>
+      {user?.guest && (
+        <p className="orders__guest-note" role="note">
+          Bạn chỉ xem được đơn hàng trong lần đăng nhập này.{" "}
+          {needsPassword ? (
+            <><Link to="/set-password">Đặt mật khẩu ngay</Link> để xem lại lịch sử đơn hàng và thông báo sau khi đăng xuất.</>
+          ) : (
+            "Vui lòng liên hệ cửa hàng để đặt mật khẩu và xem lại lịch sử đơn hàng và thông báo."
+          )}
+        </p>
+      )}
       {orders.length === 0 && <p className="orders__empty">Bạn chưa có đơn hàng nào.</p>}
       <ul className="orders__list">
         {orders.map((o) => (
