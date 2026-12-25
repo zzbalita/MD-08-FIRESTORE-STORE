@@ -15,8 +15,8 @@
   gap: 1rem;
   padding: 1.25rem;
   background: #fff;
-  border: 2px solid var(--line);
-  border-radius: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
 
@@ -30,10 +30,10 @@
 
 .checkout__form input {
   background: #fff;
-  border: 2px solid var(--line);
+  border: 1px solid var(--line);
   color: var(--ink);
   padding: 0.9rem 1rem;
-  border-radius: 12px;
+  border-radius: var(--radius);
   font: inherit;
   font-weight: 600;
   min-height: 3.1rem;
@@ -42,7 +42,7 @@
 .checkout__summary {
   margin-top: 0.35rem;
   padding-top: 0.9rem;
-  border-top: 2px solid var(--line);
+  border-top: 1px solid var(--line);
 }
 
 .checkout__summary p {
@@ -57,7 +57,7 @@
   color: #fff;
   font-weight: 800;
   padding: 1rem 1.1rem;
-  border-radius: 999px;
+  border-radius: var(--radius);
   cursor: pointer;
   font: inherit;
   font-size: 1.15rem;
@@ -96,7 +96,7 @@
   min-height: auto;
   font-size: 0.9rem;
   font-weight: 700;
-  border-radius: 999px;
+  border-radius: var(--radius);
 }
 
 .checkout__form button.checkout__loc-btn:hover:not(:disabled) {

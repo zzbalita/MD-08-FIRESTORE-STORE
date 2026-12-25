@@ -23,8 +23,8 @@
   gap: 1rem;
   padding: 1.1rem 1.15rem;
   background: #fff;
-  border: 2px solid var(--line);
-  border-radius: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
 
@@ -48,10 +48,10 @@
 .cart__actions input {
   width: 4.25rem;
   background: #fff;
-  border: 2px solid var(--line);
+  border: 1px solid var(--line);
   color: var(--ink);
   padding: 0.55rem;
-  border-radius: 10px;
+  border-radius: var(--radius);
   font-weight: 800;
   text-align: center;
   min-height: 2.75rem;
@@ -59,10 +59,10 @@
 
 .cart__actions button {
   background: #fff;
-  border: 2px solid var(--line);
+  border: 1px solid var(--line);
   color: var(--brand);
   padding: 0.55rem 0.85rem;
-  border-radius: 10px;
+  border-radius: var(--radius);
   cursor: pointer;
   font-weight: 800;
   min-height: 2.75rem;
@@ -77,8 +77,8 @@
   flex-wrap: wrap;
   padding: 1.15rem 1.25rem;
   background: #fff;
-  border: 2px solid var(--line);
-  border-radius: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
 .cart__footer p {
@@ -93,7 +93,7 @@
   color: #fff;
   font-weight: 800;
   padding: 1rem 1.4rem;
-  border-radius: 999px;
+  border-radius: var(--radius);
   cursor: pointer;
   font: inherit;
   font-size: 1.1rem;

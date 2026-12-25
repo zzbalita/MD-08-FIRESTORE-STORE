@@ -41,15 +41,11 @@ export class CatalogRepositoryImpl implements CatalogRepository {
     category?: string;
     featured?: boolean;
   }): Promise<Product[]> {
-    try {
-      const query: Record<string, unknown> = {};
-      if (params?.category) query.category = params.category;
-      if (params?.featured) query.featured = true;
-      const data = await apiClient.getJson<unknown>("/api/products", query);
-      return asList<Record<string, unknown>>(data).map(normalizeProduct);
-    } catch {
-      return [];
-    }
+    const query: Record<string, unknown> = {};
+    if (params?.category) query.category = params.category;
+    if (params?.featured) query.featured = true;
+    const data = await apiClient.getJson<unknown>("/api/products", query);
+    return asList<Record<string, unknown>>(data).map(normalizeProduct);
   }
 
   async getProduct(id: string): Promise<Product> {

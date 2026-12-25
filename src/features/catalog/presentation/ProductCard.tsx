@@ -5,15 +5,11 @@ import "./ProductCard.css";
 
 type Props = {
   product: Product;
-  index?: number;
 };
 
-export function ProductCard({ product, index = 0 }: Props) {
+export function ProductCard({ product }: Props) {
   return (
-    <article
-      className="product-card"
-      style={{ animationDelay: `${Math.min(index, 8) * 60}ms` }}
-    >
+    <article className="product-card">
       <Link to={`/products/${product.id}`} className="product-card__link">
         <div className="product-card__media">
           {product.image ? (
@@ -27,7 +23,7 @@ export function ProductCard({ product, index = 0 }: Props) {
             {[product.category, product.origin].filter(Boolean).join(" · ")}
           </p>
           <h3>{product.name}</h3>
-          <p className="product-card__price">{formatVnd(product.price)}/kg</p>
+          <p className="product-card__price">{formatVnd(product.price)} <span>/ kg</span></p>
           <p className="product-card__status">{product.status}</p>
         </div>
       </Link>

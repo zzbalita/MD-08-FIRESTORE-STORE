@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { catalogRepository } from "../data/catalogRepositoryImpl";
 import type { Category, Product } from "../domain/entities/product";
-import { APP_CONFIG } from "../../../core/config/appConfig";
 import { ProductCard } from "./ProductCard";
 import "./HomePage.css";
 
@@ -9,6 +8,7 @@ export function HomePage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [category, setCategory] = useState<string>("");
+  const [retry, setRetry] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -28,7 +28,7 @@ export function HomePage() {
         setCategories(cats.filter((c) => c.status !== "Ẩn"));
         setProducts(list);
       } catch {
-        if (alive) setError("Không tải được sản phẩm. Kiểm tra server API.");
+        if (alive) setError("Không tải được sản phẩm.");
       } finally {
         if (alive) setLoading(false);
       }
@@ -36,57 +36,55 @@ export function HomePage() {
     return () => {
       alive = false;
     };
-  }, [category]);
+  }, [category, retry]);
 
   return (
     <div className="home">
-      <section className="home__hero">
-        <div className="home__hero-copy">
-          <p className="home__eyebrow">Cửa hàng thịt heo</p>
-          <h1>{APP_CONFIG.storeName}</h1>
-          <p className="home__lead">{APP_CONFIG.tagline}</p>
-          <a className="home__scroll" href="#menu">
-            Xem thực đơn hôm nay
-          </a>
+      <header className="home__heading">
+        <div>
+          <h1>Thịt heo tươi</h1>
+          <p>Chọn phần thịt, xem giá theo ký và đặt lượng bạn cần.</p>
         </div>
-        <div className="home__hero-visual" aria-hidden>
-          <div className="home__hero-panel" />
-        </div>
-      </section>
+        <img src="/pork-cuts.svg" width="242" height="136" alt="" />
+      </header>
 
-      <section id="menu" className="home__menu">
-        <div className="home__menu-head">
-          <h2>Thực đơn</h2>
-          <div className="home__filters">
+      <section aria-label="Sản phẩm">
+        <div className="home__filters" role="group" aria-label="Danh mục">
+          <button
+            type="button"
+            aria-pressed={!category}
+            onClick={() => setCategory("")}
+          >
+            Tất cả
+          </button>
+          {categories.map((c) => (
             <button
+              key={c.id}
               type="button"
-              className={!category ? "is-active" : ""}
-              onClick={() => setCategory("")}
+              aria-pressed={category === c.name}
+              onClick={() => setCategory(c.name)}
             >
-              Tất cả
+              {c.name}
             </button>
-            {categories.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                className={category === c.name ? "is-active" : ""}
-                onClick={() => setCategory(c.name)}
-              >
-                {c.name}
-              </button>
-            ))}
-          </div>
+          ))}
         </div>
 
-        {loading && <p className="home__muted">Đang tải…</p>}
-        {error && <p className="home__error">{error}</p>}
+        {loading && <p role="status">Đang tải…</p>}
+        {error && (
+          <p role="alert">
+            {error}{" "}
+            <button type="button" onClick={() => setRetry((n) => n + 1)}>
+              Thử lại
+            </button>
+          </p>
+        )}
         {!loading && !error && products.length === 0 && (
-          <p className="home__muted">Chưa có sản phẩm. Thêm từ admin hoặc API.</p>
+          <p role="status">Hiện chưa có sản phẩm trong mục này.</p>
         )}
 
         <div className="home__grid">
-          {products.map((p, i) => (
-            <ProductCard key={p.id} product={p} index={i} />
+          {!loading && !error && products.map((p) => (
+            <ProductCard key={p.id} product={p} />
           ))}
         </div>
       </section>
